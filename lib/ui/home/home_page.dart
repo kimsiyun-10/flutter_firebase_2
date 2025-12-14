@@ -1,0 +1,135 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_firebase_2/data/model/post.dart';
+import 'package:flutter_firebase_2/ui/detail/detail_page.dart';
+import 'package:flutter_firebase_2/ui/write/write_page.dart';
+import 'package:flutter_firebase_2/view_model/home_page_view.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+class HomePage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Blog")),
+      floatingActionButton: FloatingActionButton(
+        child: Icon(Icons.edit),
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) {
+                return WritePage(null);
+              },
+            ),
+          );
+        },
+      ),
+      backgroundColor: Colors.grey[200],
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text("최근글", style: TextStyle(fontWeight: FontWeight.bold)),
+            SizedBox(height: 20),
+
+            Consumer(
+              builder: (context, ref, child) {
+               final posts = ref.watch(homeViewModelProvider);
+                return Expanded(
+                  child: ListView.separated(
+                    itemCount: posts.length ,
+                    separatorBuilder: (context, index) => SizedBox(height: 10),
+                    itemBuilder: (context, index) {
+                     final post =posts [index];
+                      return item(post);
+                    },
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget item(Post post) {
+    return Builder(
+      builder: (context) {
+        return GestureDetector(
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) {
+                  return DetailPage(post);
+                },
+              ),
+            );
+          },
+          child: Container(
+            width: double.infinity,
+            height: 120,
+            child: Stack(
+              children: [
+                Positioned(
+                  right: 0,
+                  width: 120,
+                  height: 120,
+                  child: ClipRRect(
+                    borderRadius: BorderRadiusGeometry.circular(20),
+                    child: Image.network(
+                      post.imageurl,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+                //
+                Container(
+                  width: double.infinity,
+                  height: double.infinity,
+
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  margin: EdgeInsets.only(right: 100),
+                  padding: EdgeInsets.all(20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        post.title,
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
+                      ),
+                      Spacer(),
+                      Text(
+                        post.content,
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 12,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      SizedBox(height: 4),
+                      Text(
+                        post.createdAt.toIso8601String(),
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "148810035454",
+    "project_id": "fir-base-book",
+    "storage_bucket": "fir-base-book.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:148810035454:android:0ff71f3223c0123d6675af",
+        "android_client_info": {
+          "package_name": "com.example.flutter_blog"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBHm8xLBD5S8bEbj8lYgFYc2KeE6_DojHY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:148810035454:android:4a7577e574ed35c86675af",
+        "android_client_info": {
+          "package_name": "com.example.flutter_firebase_2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBHm8xLBD5S8bEbj8lYgFYc2KeE6_DojHY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
